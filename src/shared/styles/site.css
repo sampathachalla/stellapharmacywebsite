@@ -1,0 +1,820 @@
+/* hallmark: theme dose · idea: "a neighborhood care desk" · vibe: "established, calm, personal, exact" · brand: Stella's Pharmacy · axes: light/roman-serif/chromatic-green */
+/* critique: Astryx cards, segmented service filters, and glassmorphic chrome elevate the neighborhood care desk while keeping warm paper and pharmacy green. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-section {
+  padding-block: var(--space-4xl);
+}
+
+.page-section--paper {
+  background: var(--stella-color-paper);
+}
+
+.page-section--well {
+  background: var(--stella-color-paper-2);
+}
+
+.page-section--ink {
+  background: var(--stella-color-ink);
+  color: var(--stella-color-paper);
+}
+
+.page-section--ink :where(h1, h2, h3, p) {
+  color: var(--stella-color-paper);
+}
+
+.section-heading {
+  max-width: 44rem;
+}
+
+.section-heading h1 {
+  max-width: 12ch;
+  font-size: var(--text-display);
+  text-wrap: balance;
+}
+
+.section-heading h2 {
+  max-width: 18ch;
+  font-size: var(--text-section);
+  text-wrap: balance;
+}
+
+.section-heading h3 {
+  font-size: var(--text-title);
+}
+
+.section-heading p {
+  max-width: 55ch;
+  margin-top: var(--space-md);
+  font-size: var(--text-lead);
+}
+
+.section-heading--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.icon-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.icon-label > svg {
+  flex: 0 0 auto;
+  margin-top: 0.15em;
+  color: var(--stella-color-accent);
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  z-index: var(--z-header);
+  top: 0;
+  min-height: var(--header-height);
+  background: var(--stella-color-paper);
+  border-bottom: var(--rule-hair) solid var(--stella-color-rule);
+}
+
+.site-header__inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.site-header__brand,
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--stella-font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header__mark {
+  width: 2rem;
+  height: 2rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--stella-radius-control);
+  background: var(--stella-color-accent);
+  color: var(--stella-color-accent-ink);
+  flex: 0 0 auto;
+}
+
+.site-header__mark--inverse {
+  background: var(--stella-color-paper);
+  color: var(--stella-color-ink);
+}
+
+.site-header__desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin-inline: auto;
+  padding: var(--space-2xs);
+  border-radius: var(--stella-radius-pill);
+  background: var(--stella-color-paper-2);
+  border: var(--rule-hair) solid var(--stella-color-rule);
+}
+
+.site-header__nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--stella-radius-pill);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--stella-color-ink-2);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.site-header__nav-link:hover {
+  color: var(--stella-color-ink);
+}
+
+.site-header__nav-link.is-active {
+  color: var(--stella-color-ink);
+}
+
+.site-header__nav-link:focus-visible {
+  outline: 3px solid var(--stella-color-focus);
+  outline-offset: 2px;
+}
+
+.site-header__nav-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--stella-radius-pill);
+  background: var(--stella-color-paper);
+  box-shadow: 0 1px 3px var(--stella-color-shadow);
+}
+
+.site-header__nav-label {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.icon-button {
+  width: var(--target-min);
+  height: var(--target-min);
+  display: inline-grid;
+  place-items: center;
+  border: var(--rule-hair) solid transparent;
+  border-radius: var(--stella-radius-control);
+  background: transparent;
+  color: var(--stella-color-ink);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.icon-button:hover {
+  background: var(--stella-color-paper-3);
+}
+
+.icon-button:active {
+  transform: translateY(1px);
+}
+
+.icon-button:focus-visible {
+  outline: 3px solid var(--stella-color-focus);
+  outline-offset: 2px;
+}
+
+.header-pending {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header__menu,
+.site-header__mobile-nav {
+  display: none;
+}
+
+/* Hero */
+.hero-grid {
+  min-height: calc(100svh - var(--header-height));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-xl);
+  min-width: 0;
+  justify-items: start;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.hero-status {
+  display: flex;
+  align-items: center;
+}
+
+.hero-media {
+  position: relative;
+  min-width: 0;
+}
+
+.hero-media > .media-frame {
+  min-height: 29rem;
+  box-shadow: var(--stella-shadow-low);
+}
+
+.hero-label {
+  position: absolute;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  width: min(40%, 15rem);
+  background: var(--stella-color-paper);
+}
+
+/* MediaFrame */
+.media-frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: var(--stella-radius-surface);
+  background: var(--stella-color-paper-3);
+}
+
+.media-frame :where(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-frame__control {
+  position: absolute;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  width: var(--target-min);
+  height: var(--target-min);
+  display: grid;
+  place-items: center;
+  border: var(--rule-hair) solid var(--stella-color-rule);
+  border-radius: var(--stella-radius-control);
+  background: var(--stella-color-paper);
+  color: var(--stella-color-ink);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.media-frame__control:hover {
+  background: var(--stella-color-paper-2);
+}
+
+.media-frame__control:active {
+  transform: translateY(1px);
+}
+
+.media-frame__control:focus-visible {
+  outline: 3px solid var(--stella-color-focus);
+  outline-offset: 2px;
+}
+
+.media-frame__fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  background: var(--stella-color-paper-3);
+}
+
+/* Prescription Desk */
+.prescription-grid {
+  margin-top: var(--space-3xl);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.prescription-action {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-content: start;
+}
+
+.prescription-action--featured {
+  grid-column: span 6;
+}
+
+.prescription-action__copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.prescription-action__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--stella-radius-control);
+  background: var(--stella-color-accent-soft);
+  color: var(--stella-color-accent);
+}
+
+.prescription-action h3,
+.packaging-feature h3,
+.service-item h3 {
+  font-size: var(--text-title);
+}
+
+.packaging-feature {
+  margin-top: var(--space-2xl);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-2xl);
+  padding: var(--space-xl);
+  border-radius: var(--stella-radius-surface);
+  background: var(--stella-color-ink);
+  color: var(--stella-color-paper);
+}
+
+.packaging-feature :where(h3, p) {
+  color: var(--stella-color-paper);
+}
+
+.packaging-feature__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+}
+
+.packaging-feature__badge {
+  display: inline-flex;
+}
+
+/* Services */
+.services-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.services-intro__copy {
+  display: grid;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.services-filter {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.service-groups {
+  margin-top: var(--space-3xl);
+  display: grid;
+  gap: var(--space-3xl);
+}
+
+.service-group > h3 {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-title);
+}
+
+.service-group__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.service-item {
+  grid-column: span 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  align-content: start;
+  min-width: 0;
+}
+
+.service-item--featured {
+  grid-column: span 6;
+}
+
+.service-item__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.service-item__body h3 {
+  margin-top: var(--space-2xs);
+}
+
+/* Care Story */
+.care-story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.care-story__body {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.care-story__paragraphs {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 55ch;
+}
+
+/* Reviews */
+.reviews-heading-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.review-rail {
+  margin: var(--space-2xl) 0 0;
+  padding: 0 0 var(--space-md);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(28rem, 52%);
+  gap: var(--space-lg);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.review-rail li {
+  scroll-snap-align: start;
+}
+
+.review-card {
+  width: 100%;
+}
+
+/* Contact & Hours */
+.contact-hours {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.contact-hours__content {
+  display: grid;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.contact-hours__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.contact-card {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.contact-details {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+.contact-details address {
+  font-style: normal;
+}
+
+.pending-value {
+  display: inline-flex;
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--rule-hair) dashed var(--stella-color-rule-strong);
+  border-radius: var(--stella-radius-control);
+  color: var(--stella-color-muted);
+  font-size: var(--text-small);
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours-table caption {
+  padding-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: left;
+  font-weight: 700;
+}
+
+.hours-table :where(th, td) {
+  padding-block: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--stella-color-rule);
+  text-align: left;
+}
+
+.hours-table th {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hours-table td {
+  text-align: right;
+}
+
+.hours-table .is-today {
+  font-weight: 700;
+  color: var(--stella-color-ink);
+}
+
+/* Action Close */
+.action-close {
+  padding-block: var(--space-2xl);
+  background: var(--stella-color-well);
+}
+
+.action-close__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.action-close h2 {
+  font-size: var(--text-section);
+  text-wrap: balance;
+}
+
+.action-close__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: var(--space-3xl);
+  background: var(--stella-color-ink);
+  color: var(--stella-color-paper);
+}
+
+.site-footer :where(a, p, address) {
+  color: var(--stella-color-paper);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.site-footer__brand-col {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+}
+
+.site-footer__meta {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-style: normal;
+  text-decoration: none;
+}
+
+.site-footer__nav {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+}
+
+.site-footer__nav a {
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer__nav a:hover {
+  text-decoration: underline;
+}
+
+.site-footer__bottom {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.mobile-action-dock {
+  display: none;
+}
+
+@media (max-width: 59.99rem) {
+  .page-section {
+    padding-block: var(--space-3xl);
+  }
+
+  .site-header__desktop-nav,
+  .header-call,
+  .header-pending,
+  .header-pause,
+  .header-cta {
+    display: none;
+  }
+
+  .site-header__menu {
+    display: inline-grid;
+  }
+
+  .site-header__actions {
+    margin-left: auto;
+  }
+
+  .site-header__mobile-nav {
+    display: block;
+    border-top: var(--rule-hair) solid var(--stella-color-rule);
+    background: var(--stella-color-paper);
+  }
+
+  .site-header__mobile-nav .container {
+    padding-block: var(--space-md);
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .site-header__mobile-nav a,
+  .mobile-pause {
+    min-height: var(--target-min);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-inline: var(--space-sm);
+    border: 0;
+    border-radius: var(--stella-radius-control);
+    background: transparent;
+    color: var(--stella-color-ink);
+    font: inherit;
+    text-decoration: none;
+  }
+
+  .hero-grid,
+  .services-intro,
+  .care-story,
+  .contact-hours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-grid {
+    min-height: auto;
+    padding-block: var(--space-3xl);
+  }
+
+  .hero-media > .media-frame {
+    min-height: auto;
+  }
+
+  .service-item,
+  .service-item--featured {
+    grid-column: span 6;
+  }
+
+  .reviews-heading-row {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .page-section {
+    padding-block: var(--space-2xl);
+  }
+
+  .prescription-grid,
+  .service-group__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prescription-action,
+  .prescription-action--featured,
+  .service-item,
+  .service-item--featured {
+    grid-column: auto;
+  }
+
+  .packaging-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-controls {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .review-rail {
+    grid-auto-columns: 88%;
+  }
+
+  .action-close__inner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .action-close__buttons {
+    flex-direction: column;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer__bottom {
+    grid-column: auto;
+  }
+
+  .mobile-action-dock {
+    position: fixed;
+    z-index: var(--z-dock);
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    left: var(--space-sm);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border: var(--rule-hair) solid var(--stella-color-rule);
+    border-radius: var(--stella-radius-surface);
+    background: var(--stella-color-paper);
+    box-shadow: var(--stella-shadow-low);
+  }
+
+  .mobile-action-dock > *:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__nav-link,
+  .icon-button,
+  .media-frame__control {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .media-frame__control,
+  .icon-button,
+  .pending-value {
+    border: 1px solid ButtonText;
+  }
+}

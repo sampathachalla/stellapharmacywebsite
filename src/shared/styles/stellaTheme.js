@@ -1,0 +1,48 @@
+import { defineTheme } from '@astryxdesign/core/theme'
+import { neutralTheme } from '@astryxdesign/theme-neutral/built'
+
+export const stellaTheme = defineTheme({
+  name: 'stella-pharmacy',
+  extends: neutralTheme,
+  motion: {
+    character: 'crisp',
+    tempo: 1,
+  },
+  tokens: {
+    '--color-background-surface': 'var(--stella-color-paper)',
+    '--color-background-body': 'var(--stella-color-paper-2)',
+    '--color-background-card': 'var(--stella-color-paper)',
+    '--color-background-popover': 'var(--stella-color-paper)',
+    '--color-background-muted': 'var(--stella-color-paper-3)',
+    '--color-background-well': 'var(--stella-color-well)',
+    '--color-background-glass': 'var(--stella-color-glass)',
+    '--color-accent': 'var(--stella-color-accent)',
+    '--color-accent-muted': 'var(--stella-color-accent-soft)',
+    '--color-text-primary': 'var(--stella-color-ink)',
+    '--color-text-secondary': 'var(--stella-color-ink-2)',
+    '--color-text-disabled': 'var(--stella-color-muted)',
+    '--color-text-accent': 'var(--stella-color-accent)',
+    '--color-icon-primary': 'var(--stella-color-ink)',
+    '--color-icon-secondary': 'var(--stella-color-ink-2)',
+    '--color-icon-disabled': 'var(--stella-color-muted)',
+    '--color-icon-accent': 'var(--stella-color-accent)',
+    '--color-on-accent': 'var(--stella-color-accent-ink)',
+    '--color-on-dark': 'var(--stella-color-accent-ink)',
+    '--color-on-light': 'var(--stella-color-ink)',
+    '--color-border': 'var(--stella-color-rule)',
+    '--color-border-emphasized': 'var(--stella-color-rule-strong)',
+    '--color-overlay': 'var(--stella-color-overlay)',
+    '--color-shadow': 'var(--stella-color-shadow)',
+    '--focus-outline-color': 'var(--stella-color-focus)',
+    '--font-family-body': 'var(--stella-font-body)',
+    '--font-family-heading': 'var(--stella-font-display)',
+    '--radius-inner': 'var(--stella-radius-control)',
+    '--radius-element': 'var(--stella-radius-control)',
+    '--radius-container': 'var(--stella-radius-surface)',
+    '--radius-page': 'var(--stella-radius-surface)',
+    '--shadow-low': 'var(--stella-shadow-low)',
+    '--motion-duration-reveal': 'var(--duration-reveal)',
+    '--motion-easing-reveal': 'var(--ease-reveal)',
+  },
+})
+

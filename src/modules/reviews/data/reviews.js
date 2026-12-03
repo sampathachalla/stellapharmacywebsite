@@ -1,0 +1,1 @@
+export const reviews = Object.freeze(Array.from({ length: 8 }, (_, index) => Object.freeze({ id: `review-${index + 1}`, mediaId: `review-${index + 1}`, alt: 'Customer review — transcription pending approval', order: index + 1, sourceApproved: false })))
