@@ -2,6 +2,8 @@ import heroVideo from '../../assets/stella_pharmacy_slow_motion-web.mp4'
 import heroPoster from '../../assets/stella_pharmacy_slow_motion-poster.jpg'
 import heroLeaf from '../../assets/Animated Pharmacy Leaf Motion.gif'
 import heroLeafStill from '../../assets/stills/Animated Pharmacy Leaf Motion.png'
+import heroConsultation from '../../assets/Stella’s Friendly Pharmacy Consultation (0.25x).gif'
+import heroConsultationStatic from '../../assets/web/Stellas Friendly Pharmacy Consultation Static.jpg'
 import pharmacist from '../../assets/web/Pharmacist Holding Medications in Pharmacy.avif'
 import servicesHero from '../../assets/web/Futuristic Neon Healthcare HUD Panorama.avif'
 import prescriptions from '../../assets/Animated Prescription Checklist Glow.gif'
@@ -35,6 +37,9 @@ import review6 from '../../assets/web/Five-Star Pharmacy Testimonial.avif'
 import review7 from '../../assets/web/Stella’s Five-Star Review Banner.avif'
 import review8 from '../../assets/web/Stella’s Pharmacy Five-Star Review.avif'
 import hoursCapsule from '../../assets/web/Blue Capsule in Scientific Setting.avif'
+import brandLogo from '../../assets/stellas-pharmacy-logo-web.png'
+import brandLogoMaster from '../../assets/stellas-pharmacy-logo.jpg'
+import brandLogoReference from '../../assets/stellas-pharmacy-sign-reference.png'
 
 function media(record) {
   return Object.freeze({ loading: 'lazy', fetchPriority: 'auto', ...record })
@@ -43,6 +48,7 @@ function media(record) {
 export const mediaById = Object.freeze({
   'hero-video': media({ id: 'hero-video', src: heroVideo, type: 'video', alt: '', width: 1280, height: 720, loading: 'eager', fetchPriority: 'high', poster: heroPoster, placement: 'home' }),
   'hero-leaf': media({ id: 'hero-leaf', src: heroLeaf, type: 'gif', alt: '', width: 720, height: 358, loading: 'eager', fetchPriority: 'high', reducedMotionFallback: heroLeafStill, placement: 'home' }),
+  'hero-consultation': media({ id: 'hero-consultation', src: heroConsultation, type: 'gif', alt: '', width: 508, height: 508, loading: 'eager', fetchPriority: 'high', reducedMotionFallback: heroConsultationStatic, placement: 'home' }),
   pharmacist: media({ id: 'pharmacist', src: pharmacist, type: 'image', alt: 'Pharmacist holding medication packages inside a pharmacy', width: 1088, height: 1448, placement: 'care' }),
   'services-hero': media({ id: 'services-hero', src: servicesHero, type: 'image', alt: '', width: 1600, height: 800, placement: 'services' }),
   'rx-prescriptions': media({ id: 'rx-prescriptions', src: prescriptions, type: 'gif', alt: 'Animated prescription preparation checklist', width: 719, height: 358, reducedMotionFallback: prescriptionsStill, placement: 'prescriptions' }),
@@ -66,6 +72,35 @@ export const mediaById = Object.freeze({
   'review-7': media({ id: 'review-7', src: review7, type: 'image', alt: "Stella's five-star review banner", width: 1600, height: 536, placement: 'reviews' }),
   'review-8': media({ id: 'review-8', src: review8, type: 'image', alt: "Stella's Pharmacy five-star review", width: 1600, height: 536, placement: 'reviews' }),
   'hours-capsule': media({ id: 'hours-capsule', src: hoursCapsule, type: 'image', alt: 'Blue capsule in a scientific setting', width: 1600, height: 984, placement: 'contact-hours' }),
+  'brand-logo': media({
+    id: 'brand-logo',
+    src: brandLogo,
+    type: 'image',
+    alt: "Stella's Pharmacy logo",
+    width: 903,
+    height: 297,
+    loading: 'eager',
+    fetchPriority: 'high',
+    placement: 'global',
+  }),
+  'brand-logo-master': media({
+    id: 'brand-logo-master',
+    src: brandLogoMaster,
+    type: 'image',
+    alt: "Stella's Pharmacy logo artwork",
+    width: 1024,
+    height: 571,
+    placement: 'global',
+  }),
+  'brand-logo-reference': media({
+    id: 'brand-logo-reference',
+    src: brandLogoReference,
+    type: 'image',
+    alt: "Stella's Pharmacy storefront sign",
+    width: 322,
+    height: 212,
+    placement: 'global',
+  }),
 })
 
 export function getMedia(id) {

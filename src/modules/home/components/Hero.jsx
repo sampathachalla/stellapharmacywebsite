@@ -1,4 +1,4 @@
-import { Badge, Card } from '@astryxdesign/core'
+import { Badge } from '@astryxdesign/core'
 import { ArrowRight, Clock, Phone } from 'lucide-react'
 import { motion } from 'motion/react'
 import { businessInfo } from '../../contact/data/businessInfo.js'
@@ -32,7 +32,7 @@ export function Hero({ content, callHref }) {
   return (
     <div className="hero-grid">
       <motion.div className="hero-copy" {...copyReveal}>
-        <SectionHeading as="h1" id="home-heading" title={content.headline} lead={content.supportingText} />
+        <SectionHeading as="h2" id="home-heading" title={content.headline} lead={content.supportingText} />
 
         <div className="hero-actions">
           <Button href={content.primaryAction.href} endContent={<ArrowRight aria-hidden="true" size={18} />}>
@@ -59,10 +59,7 @@ export function Hero({ content, callHref }) {
       </motion.div>
 
       <motion.div className="hero-media" {...mediaReveal}>
-        <MediaFrame mediaId={content.videoMediaId} priority pausable aspectRatio="16 / 10" />
-        <Card className="hero-label" padding={2} elevation="low">
-          <MediaFrame mediaId={content.overlayMediaId} priority decorative aspectRatio="4 / 3" />
-        </Card>
+        <MediaFrame mediaId={content.videoMediaId} priority aspectRatio="16 / 10" />
       </motion.div>
     </div>
   )

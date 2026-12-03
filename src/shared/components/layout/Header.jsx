@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, Pause, Play, Plus, X } from 'lucide-react'
+import { Menu, Pause, Play, X } from 'lucide-react'
+import { brandLogo } from '../../constants/brand.js'
 import { AnimatePresence, motion } from 'motion/react'
 import { useAnimationsPaused } from '../../hooks/useAnimationsPaused.js'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference.js'
 
-export function Header({ navItems, activeId, brandName }) {
+export function Header({ navItems, activeId, brandName, showBrand = true }) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef(null)
   const reducedMotion = useReducedMotionPreference()
@@ -23,13 +24,20 @@ export function Header({ navItems, activeId, brandName }) {
 
   return (
     <header className="site-header">
-      <div className="container site-header__inner">
-        <a className="site-header__brand" href="#home" aria-label={`${brandName} home`}>
-          <span className="site-header__mark" aria-hidden="true">
-            <Plus size={24} strokeWidth={2.5} />
-          </span>
-          <span>{brandName}</span>
-        </a>
+      <div className={`container site-header__inner ${showBrand ? '' : 'site-header__inner--navigation-only'}`}>
+        {showBrand ? (
+          <a className="site-header__brand" href="#home" aria-label={`${brandName} home`}>
+            <img
+              className="site-header__logo"
+              src={brandLogo.src}
+              alt=""
+              width={brandLogo.width}
+              height={brandLogo.height}
+              decoding="async"
+            />
+            <span className="sr-only">{brandName}</span>
+          </a>
+        ) : null}
 
         <nav className="site-header__desktop-nav" aria-label="Primary">
           {navItems.map((item) => {
@@ -41,15 +49,7 @@ export function Header({ navItems, activeId, brandName }) {
                 className={`site-header__nav-link ${isActive ? 'is-active' : ''}`}
                 aria-current={isActive ? 'location' : undefined}
               >
-                {isActive && !reducedMotion ? (
-                  <motion.span
-                    layoutId="header-active-pill"
-                    className="site-header__nav-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                ) : isActive ? (
-                  <span className="site-header__nav-pill" />
-                ) : null}
+                {isActive ? <span className="site-header__nav-pill" aria-hidden="true" /> : null}
                 <span className="site-header__nav-label">{item.label}</span>
               </a>
             )

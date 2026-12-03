@@ -1,17 +1,16 @@
-import { ActionClose, businessInfo, ContactHours } from '../../contact/index.js'
-import { PrescriptionDesk } from '../../prescription/index.js'
+import { businessInfo, ContactHours } from '../../contact/index.js'
 import { ReviewRail } from '../../reviews/index.js'
-import { ServicesIndex } from '../../services/index.js'
+import { ServicesShowcase } from '../../services/index.js'
+import { BackToTopButton } from '../../../shared/components/layout/BackToTopButton.jsx'
 import { Footer } from '../../../shared/components/layout/Footer.jsx'
 import { Header } from '../../../shared/components/layout/Header.jsx'
-import { MobileActionDock } from '../../../shared/components/layout/MobileActionDock.jsx'
-import { PageSection } from '../../../shared/components/layout/PageSection.jsx'
 import { navigationItems, SECTION_IDS } from '../../../shared/constants/navigation.js'
 import { useActiveSection } from '../../../shared/hooks/useActiveSection.js'
 import { useHashFocus } from '../../../shared/hooks/useHashFocus.js'
-import { Hero } from '../components/Hero.jsx'
-import { PersonalCareStory } from '../components/PersonalCareStory.jsx'
+import { LandingMediaDisplay } from '../components/LandingMediaDisplay.jsx'
 import { heroContent } from '../data/homeContent.js'
+
+const heroNavigationItems = navigationItems.filter(({ id }) => ['home', 'services', 'reviews', 'contact-hours'].includes(id))
 
 export function HomePage() {
   useHashFocus()
@@ -21,18 +20,23 @@ export function HomePage() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
-      <Header navItems={navigationItems} activeId={activeId} phone={phone} brandName={businessInfo.name} />
       <main id="main" tabIndex={-1}>
-        <PageSection id="home" labelledBy="home-heading"><Hero content={heroContent} callHref={businessInfo.phoneHref} /></PageSection>
-        <PrescriptionDesk callHref={businessInfo.phoneHref} />
-        <ServicesIndex />
-        <PersonalCareStory />
+        <div className="hero-shell">
+          <Header navItems={heroNavigationItems} activeId={activeId} showBrand={false} />
+          <LandingMediaDisplay
+            mediaId={heroContent.overlayMediaId}
+            consultationMediaId={heroContent.consultationMediaId}
+            brand={heroContent.bannerBrand}
+            heading={heroContent.bannerHeading}
+            tagline={heroContent.bannerTagline}
+          />
+        </div>
+        <ServicesShowcase callHref={businessInfo.phoneHref} />
         <ReviewRail />
         <ContactHours info={businessInfo} />
-        <ActionClose info={businessInfo} />
       </main>
       <Footer name={businessInfo.name} addressLines={businessInfo.addressLines} phone={phone} navItems={navigationItems} />
-      <MobileActionDock actions={[{ label: 'Call', href: businessInfo.phoneHref }, { label: 'Transfer Rx', href: '#prescriptions', variant: 'primary' }]} />
+      <BackToTopButton />
     </>
   )
 }

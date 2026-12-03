@@ -133,3 +133,12 @@ textarea {
   }
 }
 
+
+/* The page scrollbar is hidden; the Back to top button's ring shows scroll progress instead. */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}

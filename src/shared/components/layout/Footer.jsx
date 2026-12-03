@@ -1,5 +1,5 @@
-import { Divider } from '@astryxdesign/core'
-import { MapPin, Phone, Plus } from 'lucide-react'
+import { MapPin, Phone } from 'lucide-react'
+import { brandLogo } from '../../constants/brand.js'
 
 export function Footer({ name, addressLines, phone, navItems }) {
   const validAddress = Array.isArray(addressLines) ? addressLines : []
@@ -9,11 +9,17 @@ export function Footer({ name, addressLines, phone, navItems }) {
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div className="site-footer__brand-col">
-          <a className="site-footer__brand" href="#home">
-            <span className="site-header__mark site-header__mark--inverse" aria-hidden="true">
-              <Plus size={16} strokeWidth={2.5} />
-            </span>
-            <span>{name}</span>
+          <a className="site-footer__brand" href="#home" aria-label={`${name} home`}>
+            <img
+              className="site-footer__logo"
+              src={brandLogo.src}
+              alt=""
+              width={brandLogo.width}
+              height={brandLogo.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="sr-only">{name}</span>
           </a>
 
           {validAddress.length ? (
@@ -47,7 +53,6 @@ export function Footer({ name, addressLines, phone, navItems }) {
         </nav>
 
         <div className="site-footer__bottom">
-          <Divider />
           <p>© {new Date().getFullYear()} {name}</p>
         </div>
       </div>

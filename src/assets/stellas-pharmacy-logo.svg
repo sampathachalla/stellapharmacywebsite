@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 92" role="img" aria-labelledby="stellasPharmacyLogoTitle">
+  <title id="stellasPharmacyLogoTitle">Stella's Pharmacy</title>
+  <rect width="292" height="92" rx="6" fill="#ffffff"/>
+  <g aria-hidden="true">
+    <ellipse cx="34" cy="58" rx="24" ry="13" fill="#6aab4f"/>
+    <path fill="#5a9a41" d="M12 58c5 12 20 18 34 18s29-6 34-18c-8 10-22 16-34 16s-26-6-34-16z"/>
+    <path fill="#8fd06a" d="M43 18c-2 10-5 22-6 32 10-2 20-5 28-10-5-9-13-17-22-22z"/>
+    <path fill="#73ba52" d="M41 16c10 5 18 13 23 23-8 5-18 8-29 10-1-10-3-21-6-31z"/>
+    <rect x="39" y="12" width="11" height="38" rx="5.5" fill="#a6e37f" transform="rotate(22 44.5 31)"/>
+  </g>
+  <text
+    x="86"
+    y="40"
+    font-family="'Arial Rounded MT Bold', Nunito, Figtree, Helvetica, Arial, sans-serif"
+    font-size="30"
+    font-weight="700"
+    fill="#253551"
+  >
+    Stella&apos;s
+  </text>
+  <text
+    x="86"
+    y="78"
+    font-family="'Arial Rounded MT Bold', Nunito, Figtree, Helvetica, Arial, sans-serif"
+    font-size="30"
+    font-weight="700"
+    fill="#253551"
+  >
+    Pharmacy
+  </text>
+</svg>

@@ -1,77 +1,54 @@
-import { Card } from '@astryxdesign/core'
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
-import { Button } from '../../../shared/components/ui/Button.jsx'
-import { MediaFrame } from '../../../shared/components/ui/MediaFrame.jsx'
 import { PageSection } from '../../../shared/components/layout/PageSection.jsx'
-import { SectionHeading } from '../../../shared/components/ui/SectionHeading.jsx'
 import { reviews } from '../data/reviews.js'
 import { useReviewRail } from '../hooks/useReviewRail.js'
+import { ReviewCard } from './ReviewCard.jsx'
 
 export function ReviewRail() {
-  const { state, railRef, next, prev, togglePlay, pauseHandlers } = useReviewRail()
-  const playing = state === 'playing'
+  const sortedReviews = [...reviews].sort((a, b) => a.order - b.order)
+  const { railRef, pauseHandlers, activeIndex, goToIndex } = useReviewRail(sortedReviews.length)
 
   return (
-    <PageSection id="reviews" labelledBy="reviews-heading" tone="well">
-      <div className="reviews-heading-row">
-        <SectionHeading
-          as="h2"
-          id="reviews-heading"
-          title="Neighbors share their experience"
-          lead="Customer review graphics supplied by Stella’s Pharmacy."
-        />
-        <div className="review-controls">
-          <Button
-            type="button"
-            variant="secondary"
-            size="compact"
-            icon={ChevronLeft}
-            onClick={prev}
-            aria-label="Previous review"
-          >
-            Previous
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="compact"
-            icon={playing ? Pause : Play}
-            onClick={togglePlay}
-            aria-label={playing ? 'Pause reviews' : 'Play reviews'}
-          >
-            {playing ? 'Pause' : 'Play'}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="compact"
-            icon={ChevronRight}
-            onClick={next}
-            aria-label="Next review"
-          >
-            Next
-          </Button>
+    <PageSection id="reviews" labelledBy="reviews-heading" className="reviews-section">
+      <div className="reviews-header">
+        <div className="reviews-header__copy">
+          <h2 id="reviews-heading">Neighbors share their experience</h2>
+          <p className="reviews-header__lead">
+            Five-star feedback from patients who trust Stella&apos;s for prescriptions, delivery, and
+            everyday care.
+          </p>
         </div>
       </div>
 
-      <ul
-        ref={railRef}
-        className="review-rail"
-        tabIndex={0}
-        role="region"
-        aria-label="Customer reviews"
-        {...pauseHandlers}
-      >
-        {[...reviews]
-          .sort((a, b) => a.order - b.order)
-          .map((review) => (
+      <div className="review-carousel" {...pauseHandlers}>
+        <ul
+          ref={railRef}
+          className="review-rail"
+          tabIndex={0}
+          role="region"
+          aria-label="Customer reviews"
+          aria-live="polite"
+        >
+          {sortedReviews.map((review) => (
             <li key={review.id}>
-              <Card variant="default" padding={3} elevation="low" className="review-card">
-                <MediaFrame mediaId={review.mediaId} aspectRatio="3 / 1" />
-              </Card>
+              <ReviewCard review={review} />
             </li>
           ))}
-      </ul>
+        </ul>
+
+        <div className="review-carousel__dots" role="tablist" aria-label="Choose a review">
+          {sortedReviews.map((review, index) => (
+            <button
+              key={review.id}
+              type="button"
+              className={`review-carousel__dot${index === activeIndex ? ' review-carousel__dot--active' : ''}`}
+              role="tab"
+              aria-selected={index === activeIndex}
+              aria-label={`Review ${index + 1} of ${sortedReviews.length}`}
+              onClick={() => goToIndex(index)}
+            />
+          ))}
+        </div>
+      </div>
     </PageSection>
   )
 }
