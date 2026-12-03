@@ -26,7 +26,7 @@ export function Header({ navItems, activeId, brandName }) {
       <div className="container site-header__inner">
         <a className="site-header__brand" href="#home" aria-label={`${brandName} home`}>
           <span className="site-header__mark" aria-hidden="true">
-            <Plus size={16} strokeWidth={2.5} />
+            <Plus size={24} strokeWidth={2.5} />
           </span>
           <span>{brandName}</span>
         </a>

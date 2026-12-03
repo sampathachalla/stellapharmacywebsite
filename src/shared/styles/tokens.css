@@ -1,23 +1,28 @@
-/* hallmark: theme dose · idea: "a neighborhood care desk" · vibe: "established, calm, personal, exact" · brand: Stella's Pharmacy · axes: light/roman-serif/chromatic-green */
-/* critique: real pharmacy media and precise care actions lead; warm paper and translucent labels replace generic clinical-card styling. */
+/* hallmark: theme dose · idea: "heritage neighborhood pharmacy" · vibe: "trusted, calm, personal, established" · brand: Stella's Pharmacy · axes: light/roman-serif/navy-and-leaf */
+/* critique: the live brand's navy, healthcare blue, leaf green, and warm neutral palette is applied through semantic tokens. */
 :root {
-  --stella-color-paper: oklch(98% 0.011 88);
-  --stella-color-paper-2: oklch(96.5% 0.02 160);
-  --stella-color-paper-3: oklch(92.5% 0.036 160);
-  --stella-color-well: oklch(89% 0.055 160);
-  --stella-color-glass: oklch(99% 0.014 88 / 72%);
-  --stella-color-ink: oklch(22% 0.04 176);
-  --stella-color-ink-2: oklch(31% 0.035 178);
-  --stella-color-muted: oklch(43% 0.03 175);
-  --stella-color-rule: oklch(86% 0.025 160);
-  --stella-color-rule-strong: oklch(68% 0.055 160);
-  --stella-color-accent: oklch(42% 0.12 157);
-  --stella-color-accent-hover: oklch(35% 0.11 157);
-  --stella-color-accent-soft: oklch(92% 0.04 157);
-  --stella-color-accent-ink: oklch(99% 0.004 155);
-  --stella-color-focus: oklch(39% 0.15 157);
-  --stella-color-overlay: oklch(20% 0.035 245 / 72%);
-  --stella-color-shadow: oklch(28% 0.055 245 / 14%);
+  --stella-color-paper: #ffffff;
+  --stella-color-paper-2: #e0e0db;
+  --stella-color-paper-3: #dceaf2;
+  --stella-color-well: #e8f0e6;
+  --stella-color-glass: rgb(255 255 255 / 82%);
+  --stella-color-ink: #253551;
+  --stella-color-ink-2: #344a67;
+  --stella-color-muted: #667386;
+  --stella-color-rule: #c7d2dc;
+  --stella-color-rule-strong: #8093a8;
+  --stella-color-accent: #4f7654;
+  --stella-color-accent-hover: #3c6042;
+  --stella-color-accent-soft: #e3ede1;
+  --stella-color-accent-ink: #ffffff;
+  --stella-color-focus: #2f6f9f;
+  --stella-color-overlay: rgb(27 42 67 / 76%);
+  --stella-color-shadow: rgb(37 53 81 / 16%);
+  --stella-color-brand-canvas: #15191a;
+  --stella-color-header: var(--stella-color-brand-canvas);
+  --stella-color-header-surface: #2a2e2f;
+  --stella-color-header-rule: #41484b;
+  --stella-color-header-text: #b7cce0;
 
   /* TODO: font licensing decision — approve a grotesk display face before replacing this fallback. */
   --stella-font-display: Georgia, "Times New Roman", serif;
@@ -43,7 +48,7 @@
   --container: 75rem;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --measure: 44rem;
-  --header-height: 4.5rem;
+  --header-height: 6rem;
   --target-min: 2.75rem;
   --control-height-marketing: 3.25rem;
   --stella-radius-control: 0.5rem;
