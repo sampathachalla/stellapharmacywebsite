@@ -1,0 +1,70 @@
+/* hallmark: theme dose · idea: "heritage neighborhood pharmacy" · vibe: "trusted, calm, personal, established" · brand: Stella's Pharmacy · axes: light/roman-serif/navy-and-leaf */
+/* critique: the live brand's navy, healthcare blue, leaf green, and warm neutral palette is applied through semantic tokens. */
+:root {
+  --stella-color-paper: #ffffff;
+  --stella-color-paper-2: #e0e0db;
+  --stella-color-paper-3: #dceaf2;
+  --stella-color-well: #e8f0e6;
+  --stella-color-glass: rgb(255 255 255 / 82%);
+  --stella-color-ink: #253551;
+  --stella-color-ink-2: #344a67;
+  --stella-color-muted: #667386;
+  --stella-color-rule: #c7d2dc;
+  --stella-color-rule-strong: #8093a8;
+  --stella-color-accent: #4f7654;
+  --stella-color-accent-hover: #3c6042;
+  --stella-color-accent-soft: #e3ede1;
+  --stella-color-accent-ink: #ffffff;
+  --stella-color-focus: #2f6f9f;
+  --stella-color-overlay: rgb(27 42 67 / 76%);
+  --stella-color-shadow: rgb(37 53 81 / 16%);
+  --stella-color-brand-canvas: #15191a;
+  --stella-color-header: var(--stella-color-brand-canvas);
+  --stella-color-header-surface: #2a2e2f;
+  --stella-color-header-rule: #41484b;
+  --stella-color-header-text: #b7cce0;
+
+  /* TODO: font licensing decision — approve a grotesk display face before replacing this fallback. */
+  --stella-font-display: Georgia, "Times New Roman", serif;
+  --stella-font-body: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-display: clamp(3rem, 7vw, 6rem);
+  --text-section: clamp(2.25rem, 4.5vw, 4.25rem);
+  --text-title: clamp(1.375rem, 2vw, 1.75rem);
+  --text-lead: clamp(1.125rem, 1.8vw, 1.375rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 7rem;
+
+  --container: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --measure: 44rem;
+  --header-height: 6rem;
+  --target-min: 2.75rem;
+  --control-height-marketing: 3.25rem;
+  --stella-radius-control: 0.5rem;
+  --stella-radius-surface: 0.75rem;
+  --stella-radius-pill: 999px;
+  --rule-hair: 1px;
+  --stella-shadow-low: 0 0.5rem 1.5rem var(--stella-color-shadow);
+
+  --duration-fast: 140ms;
+  --duration-medium: 260ms;
+  --duration-reveal: 800ms;
+  --reveal-offset: 8px;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --z-header: 300;
+  --z-dock: 350;
+  --z-overlay: 400;
+}
+
