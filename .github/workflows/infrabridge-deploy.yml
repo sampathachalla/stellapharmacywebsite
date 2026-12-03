@@ -1,0 +1,12 @@
+name: Deploy via InfraBridge
+on:
+  push:
+    branches: [version/deployment]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+jobs:
+  deploy:
+    uses: sampathachalla/DevBridge/.github/workflows/deploy-project.yml@feature/universal_deployment

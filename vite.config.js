@@ -4,6 +4,9 @@ import stylex from '@stylexjs/unplugin'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
+  server: {
+    allowedHosts: ['.dev.150.136.12.178.nip.io'],
+  },
   plugins: [
     stylex.vite({
       useCSSLayers: true,

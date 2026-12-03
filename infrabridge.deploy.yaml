@@ -1,0 +1,19 @@
+version: 1
+project:
+  name: stella-pharmacy
+hostnameMode: persistent
+deployment:
+  environments: [production]
+  target:
+    instance: iithawk-app-vm
+    arch: amd64
+  strategy: recreate
+  services:
+    web:
+      source: { repo: sampathachalla/stellapharmacywebsite, path: ., dockerfile: Dockerfile }
+      # CI builds this image and supplies its immutable digest at deploy time.
+      image: ghcr.io/sampathachalla/stella-pharmacy-web@sha256:0000000000000000000000000000000000000000000000000000000000000000
+      port: 80
+      hostPort: 8600
+      route: { type: public, path: / }
+      healthCheck: { path: /, timeoutSec: 30 }
